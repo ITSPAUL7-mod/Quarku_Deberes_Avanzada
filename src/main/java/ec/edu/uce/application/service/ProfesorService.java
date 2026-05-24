@@ -1,7 +1,9 @@
 package ec.edu.uce.application.service;
 
+import java.util.List;
+
 import ec.edu.uce.domain.model.Profesor;
-import ec.edu.uce.domain.repository.infrastructure.ProfesorRepository;
+import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -34,6 +36,18 @@ public class ProfesorService {
 
         this.profesorRepository.actualizar(profesor);
 
+    }
+
+    public List<Profesor> buscarProfesor() {
+        return this.profesorRepository.seleccionarProfesor();
+    }
+
+    public List<Profesor> buscarProfesorPorTitulo(String titulo) {
+        return this.profesorRepository.seleccionarProfesorPorTitulo(titulo);
+    }
+
+    public List<Profesor> buscarProfesorPorSalario(Double salario) {
+        return this.profesorRepository.seleccionarProfesorPorSalario(salario);
     }
 
 }

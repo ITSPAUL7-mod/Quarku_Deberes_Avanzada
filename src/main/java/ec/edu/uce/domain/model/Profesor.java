@@ -24,17 +24,23 @@ public class Profesor {
     @Column(name = "prof_id")
     private Integer id;
     
-    @Column(name = "prof_nombre")
-    private String nombre;
+    @Column(name = "prof_cedula")
+    private String cedula;
 
-    @Column(name = "prof_apellido")
-    private String apellido;
+    @Column(name = "prof_nombre_completo")
+    private String nombrecompleto;
 
     @Column(name = "prof_genero")
     private String genero;
 
+    @Column(name = "prof_titulo")
+    private String titulo;
+
     @Column(name = "prof_inicio_laboral")
     private LocalDate fechaInicioLaboral;
+
+    @Column(name = "prof_salario")
+    private Double salario;
 
     public Integer getId() {
         return id;
@@ -44,20 +50,20 @@ public class Profesor {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getCedula() {
+        return cedula;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setCedula(String cedula) {
+        this.cedula = cedula;
     }
 
-    public String getApellido() {
-        return apellido;
+    public String getNombrecompleto() {
+        return nombrecompleto;
     }
 
-    public void setApellido(String apellido) {
-        this.apellido = apellido;
+    public void setNombrecompleto(String nombrecompleto) {
+        this.nombrecompleto = nombrecompleto;
     }
 
     public String getGenero() {
@@ -68,6 +74,14 @@ public class Profesor {
         this.genero = genero;
     }
 
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
+    }
+
     public LocalDate getFechaInicioLaboral() {
         return fechaInicioLaboral;
     }
@@ -76,11 +90,20 @@ public class Profesor {
         this.fechaInicioLaboral = fechaInicioLaboral;
     }
 
+    public Double getSalario() {
+        return salario;
+    }
+
+    public void setSalario(Double salario) {
+        this.salario = salario;
+    }
+
     @Override
     public String toString() {
-        return "Profesor [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", genero=" + genero
-                + ", fechaInicioLaboral=" + fechaInicioLaboral + "]";
+        return "Profesor [id=" + id + ", cedula=" + cedula + ", nombrecompleto=" + nombrecompleto + ", genero=" + genero
+                + ", titulo=" + titulo + ", fechaInicioLaboral=" + fechaInicioLaboral + ", salario=" + salario + "]";
     }
+
 
     
     
