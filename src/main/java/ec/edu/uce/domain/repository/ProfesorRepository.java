@@ -3,7 +3,6 @@ package ec.edu.uce.domain.repository;
 import java.time.LocalDate;
 import java.util.List;
 
-import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 
 public interface ProfesorRepository {
@@ -19,5 +18,9 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorGeneroTyped(String genero);
     public List<Profesor> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin);
     public Long seleccionarContar();
-    
+    public List<Profesor> seleccionarPorNombreCompletoNative(String nombre);
+    public List<Profesor> seleccionarPorCedulaNative(String cedula);
+    public List<Profesor> seleccionarPorSalarioNative(Double salario);
+
+
 }

@@ -31,40 +31,31 @@ public class Main {
 
             System.out.println("Conexión a la base de datos POSTGRES!");
 
-            
-            System.out.println("\nBusca profesores por género (NamedQuery):");
+            System.out.println("\nConsultar Profesores por Native Query...");
 
-            List<Profesor> profesores = profesorService.consultarPorGenero("M");
+            List<Profesor> profesoresNombre = profesorService.seleccionarPorNombreCompletoNative("Maria");
 
-            for (Profesor e : profesores) {
-                System.out.println(e);
+            for (Profesor p : profesoresNombre) {
+                System.out.println(p);
             }
 
-            // TypedQuery
-            System.out.println("\nBusca profesores por género (TypedQuery):");
+            System.out.println("\nBuscar por cedula por Native Query...");
 
-            List<Profesor> profesoresTyped = profesorService.consultarPorGeneroTyped("F");
+            List<Profesor> profesoresCedula = profesorService.seleccionarPorCedulaNative("1727213456");
 
-            for (Profesor e : profesoresTyped) {
-                System.out.println(e);
+            for (Profesor p : profesoresCedula) {
+                System.out.println(p);
             }
 
-            System.out.println("\nBuscar profesores por rango de fechas:");
+            System.out.println("\nBuscar por salario por Native Query...");
 
-            LocalDate fechaInicio = LocalDate.of(2017, 1, 1);
-            LocalDate fechaFin = LocalDate.of(2020, 12, 31);
+            List<Profesor> profesoresSalario = profesorService.seleccionarPorSalarioNative(3500.0);
 
-            List<Profesor> profesoresPorFecha = profesorService.consultarPorFechas(fechaInicio, fechaFin);
-
-            for (Profesor e : profesoresPorFecha) {
-                System.out.println(e);
+            for (Profesor p : profesoresSalario) {
+                System.out.println(p);
             }
 
-            System.out.println("\nContar Profesores...");
 
-            Long profesoresc = profesorService.consultarContador();
-            
-            System.out.println(profesoresc);
             return 0;
         }
     }

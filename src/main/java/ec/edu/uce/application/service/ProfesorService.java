@@ -71,4 +71,17 @@ public class ProfesorService {
         return profesorRepository.seleccionarContar();
     }
 
+    public List<Profesor> seleccionarPorNombreCompletoNative(String nombre){
+        return profesorRepository.seleccionarPorNombreCompletoNative(nombre);
+    }
+
+    public List<Profesor> seleccionarPorCedulaNative(String cedula){
+        return profesorRepository.seleccionarPorCedulaNative(cedula);
+    }
+
+    public List<Profesor> seleccionarPorSalarioNative(Double salario){
+        return profesorRepository.seleccionarPorSalarioNative(salario);
+    }
+
+
 }

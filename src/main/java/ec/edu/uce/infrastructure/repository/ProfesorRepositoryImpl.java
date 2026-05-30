@@ -22,45 +22,47 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     @Override
     public void crear(Profesor profesor) {
-        
+
         this.em.persist(profesor);
     }
 
     @Override
     public Profesor seleccionar(Integer id) {
-       
+
         return this.em.find(Profesor.class, id);
     }
 
     @Override
     public void actualizar(Profesor profesor) {
-    
+
         this.em.merge(profesor);
     }
 
     @Override
     public void eliminar(Integer id) {
-    
+
         this.em.remove(this.seleccionar(id));
     }
 
     @Override
     public List<Profesor> seleccionarProfesor() {
-        
+
         TypedQuery<Profesor> query = em.createQuery("SELECT p FROM Profesor p", Profesor.class);
         return query.getResultList();
     }
 
     @Override
     public List<Profesor> seleccionarProfesorPorTitulo(String titulo) {
-        TypedQuery<Profesor> query = em.createQuery("SELECT p FROM Profesor p WHERE p.titulo = :titulo1", Profesor.class);
+        TypedQuery<Profesor> query = em.createQuery("SELECT p FROM Profesor p WHERE p.titulo = :titulo1",
+                Profesor.class);
         query.setParameter("titulo1", titulo);
         return query.getResultList();
     }
 
     @Override
     public List<Profesor> seleccionarProfesorPorSalario(Double salario) {
-        TypedQuery<Profesor> query = em.createQuery("SELECT p FROM Profesor p WHERE p.salario < :salario1", Profesor.class);
+        TypedQuery<Profesor> query = em.createQuery("SELECT p FROM Profesor p WHERE p.salario < :salario1",
+                Profesor.class);
         query.setParameter("salario1", salario);
         return query.getResultList();
     }
@@ -82,7 +84,8 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
 
     @Override
     public List<Profesor> seleccionarPorRangoFechas(LocalDate fechaInicio, LocalDate fechaFin) {
-        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.buscarPorRangoFechaInicioLaboral", Profesor.class);
+        TypedQuery<Profesor> query = this.em.createNamedQuery("Profesor.buscarPorRangoFechaInicioLaboral",
+                Profesor.class);
         query.setParameter("inicio", fechaInicio);
         query.setParameter("fin", fechaFin);
         return query.getResultList();
@@ -94,7 +97,33 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
         return query.getSingleResult();
     }
 
-    
+    // NativeQuery
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorNombreCompletoNative(String nombre) {
 
+        Query query = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_nombre_completo LIKE :nombre",
+                Profesor.class);
+        query.setParameter("nombre", "%" + nombre + "%");
+        return query.getResultList();
+
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorCedulaNative(String cedula) {
+
+        Query query = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_cedula = :cedula", Profesor.class);
+        query.setParameter("cedula", cedula);
+        return query.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorSalarioNative(Double salario) {
+        Query query = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_salario < :salario", Profesor.class);
+        query.setParameter("salario", salario);
+        return query.getResultList();
+    }
 
 }
