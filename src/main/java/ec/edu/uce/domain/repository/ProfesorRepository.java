@@ -21,6 +21,9 @@ public interface ProfesorRepository {
     public List<Profesor> seleccionarPorNombreCompletoNative(String nombre);
     public List<Profesor> seleccionarPorCedulaNative(String cedula);
     public List<Profesor> seleccionarPorSalarioNative(Double salario);
+    public List<Profesor> seleccionarProfesorCriteria();
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre);
+    public List<Profesor> seleccionarDinamicoCriteria(String nombre, String cedula);
 
 
 }

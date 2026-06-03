@@ -22,8 +22,6 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private EstudianteService estudianteService;
-        @Inject
         private ProfesorService profesorService;
 
         @Override
@@ -31,31 +29,31 @@ public class Main {
 
             System.out.println("Conexión a la base de datos POSTGRES!");
 
-            System.out.println("\nConsultar Profesores por Native Query...");
+            System.out.println("\nConsultar Profesores por Criteria API Query...");
 
-            List<Profesor> profesoresNombre = profesorService.seleccionarPorNombreCompletoNative("Maria");
+            List<Profesor> profesores = profesorService.seleccionarProfesoresCriteria();
 
-            for (Profesor p : profesoresNombre) {
+            for(Profesor p: profesores){
+                System.err.println(p);
+
+            }
+
+            System.out.println("Consultar por Nombre Criteria API Query");
+
+            List<Profesor> profesor1 = profesorService.seleccionarPorNombreCriteria("Juan Perez");
+
+            for(Profesor p : profesor1){
                 System.out.println(p);
             }
 
-            System.out.println("\nBuscar por cedula por Native Query...");
+            System.out.println("Consulta Dinamica Criteria APIQuery");
+            
+            List<Profesor> profesor2 = profesorService.selecionarPorDinamico("Juan Perez",null);
 
-            List<Profesor> profesoresCedula = profesorService.seleccionarPorCedulaNative("1727213456");
+            for(Profesor p: profesor2){
 
-            for (Profesor p : profesoresCedula) {
                 System.out.println(p);
             }
-
-            System.out.println("\nBuscar por salario por Native Query...");
-
-            List<Profesor> profesoresSalario = profesorService.seleccionarPorSalarioNative(3500.0);
-
-            for (Profesor p : profesoresSalario) {
-                System.out.println(p);
-            }
-
-
             return 0;
         }
     }

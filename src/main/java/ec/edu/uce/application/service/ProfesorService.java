@@ -83,5 +83,19 @@ public class ProfesorService {
         return profesorRepository.seleccionarPorSalarioNative(salario);
     }
 
+    public List<Profesor> seleccionarProfesoresCriteria(){
+        return profesorRepository.seleccionarProfesorCriteria();
+
+    }
+
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre){
+        return profesorRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public List<Profesor> selecionarPorDinamico(String nombre, String cedula){
+        return profesorRepository.seleccionarDinamicoCriteria(nombre, cedula);
+
+    }
+
 
 }
