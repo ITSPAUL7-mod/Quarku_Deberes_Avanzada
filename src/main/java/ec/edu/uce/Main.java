@@ -5,8 +5,10 @@ import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.application.service.TarjetaService;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
+import ec.edu.uce.domain.model.TarjetaAcceso;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -24,35 +26,24 @@ public class Main {
         @Inject
         private ProfesorService profesorService;
 
+        @Inject
+        private TarjetaService ts;
+
         @Override
         public int run(String... args) throws Exception {
 
-            System.out.println("Conexión a la base de datos POSTGRES!");
+            System.out.println("Conexion con la basee Postgres!!!");
 
-            System.out.println("\nConsultar Profesores por Criteria API Query...");
+            try {
 
-            List<Profesor> profesores = profesorService.seleccionarProfesoresCriteria();
+                ts.añadirTarjeta(3);
 
-            for(Profesor p: profesores){
-                System.err.println(p);
+                System.out.println("Tarjeta asignada correctamente");
 
-            }
+            } catch (Exception e) {
 
-            System.out.println("Consultar por Nombre Criteria API Query");
+                System.out.println("Error: " + e.getMessage() + "Ya Fue Asignada una tarjeta de acceso al usuario");
 
-            List<Profesor> profesor1 = profesorService.seleccionarPorNombreCriteria("Juan Perez");
-
-            for(Profesor p : profesor1){
-                System.out.println(p);
-            }
-
-            System.out.println("Consulta Dinamica Criteria APIQuery");
-            
-            List<Profesor> profesor2 = profesorService.selecionarPorDinamico("Juan Perez",null);
-
-            for(Profesor p: profesor2){
-
-                System.out.println(p);
             }
             return 0;
         }
