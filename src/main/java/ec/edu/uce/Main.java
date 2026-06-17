@@ -34,17 +34,21 @@ public class Main {
 
             System.out.println("Conexion con la basee Postgres!!!");
 
-            try {
+            Profesor p = new Profesor();
+            p.setCedula("1727678991");
+            p.setGenero("M");
+            p.setNombrecompleto("Patricio Valladares");
+            p.setFechaInicioLaboral(LocalDate.of(2020, 12, 10));
 
-                ts.añadirTarjeta(3);
+            TarjetaAcceso t = new TarjetaAcceso();
+            t.setCodigoHexadecimal("dhjfkgoiu124");
+            t.setFechaEmision(LocalDate.now());
+            t.setActiva(true);
 
-                System.out.println("Tarjeta asignada correctamente");
+            t.setProfesor(p);
 
-            } catch (Exception e) {
+            ts.añadirTarjeta(t);
 
-                System.out.println("Error: " + e.getMessage() + "Ya Fue Asignada una tarjeta de acceso al usuario");
-
-            }
             return 0;
         }
     }

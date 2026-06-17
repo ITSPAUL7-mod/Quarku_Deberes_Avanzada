@@ -1,6 +1,8 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -30,7 +32,7 @@ public class TarjetaAcceso {
     @Column(name = "tarj_activa")
     private Boolean activa;
 
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "tarj_prof_id") 
     private Profesor profesor;
 
