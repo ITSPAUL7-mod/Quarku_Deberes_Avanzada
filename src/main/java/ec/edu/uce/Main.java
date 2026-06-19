@@ -7,6 +7,7 @@ import java.util.List;
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.application.service.TarjetaService;
+import ec.edu.uce.domain.model.Departamento;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Materia;
 import ec.edu.uce.domain.model.Profesor;
@@ -28,41 +29,42 @@ public class Main {
         @Inject
         private ProfesorService ps;
 
-
         @Override
         public int run(String... args) throws Exception {
 
             System.out.println("Conexion con la basee Postgres!!!");
+            Profesor profesor = new Profesor();
 
-            Profesor p = new Profesor();
-            p.setCedula("1727675432");
-            p.setGenero("M");
-            p.setNombrecompleto("Jose Luis Perreira");
-            p.setFechaInicioLaboral(LocalDate.of(2020, 12, 10));
-            p.setSalario(3500.0);
-            p.setTitulo("Ingeniero Fisico Cuantico");
+            profesor.setCedula("1727675432");
+            profesor.setNombrecompleto("Pedro Moncayo");
+            profesor.setGenero("M");
+            profesor.setTitulo("Ingeniero Físico Nuclear");
+            profesor.setFechaInicioLaboral(LocalDate.now());
+            profesor.setSalario(5500.0);
 
-            Materia m = new Materia();
-            m.setNombre("Fisica");
-            m.setCreditos(3);
-            m.setProfesor(p);
+            List<Profesor> profesores = new ArrayList<>();
+            profesores.add(profesor);
 
-            Materia m2 = new Materia();
-            m2.setNombre("Fisica II");
-            m2.setCreditos(3);
-            m2.setProfesor(p);
+            Departamento d1 = new Departamento();
+            d1.setNombre("Física");
+            d1.setFacultad("Ingenieria Civil");
+            d1.setProfesores(profesores);
+
+            Departamento d2 = new Departamento();
+            d2.setNombre("Matemáticas");
+            d2.setFacultad("Ingenieria Mecatronica");
+            d2.setProfesores(profesores);
 
 
-            List<Materia> materias = new ArrayList<>();
 
-            materias.add(m);
-            materias.add(m2);
+            List<Departamento> departamentos = new ArrayList<>();
 
-            p.setMaterias(materias);
+            departamentos.add(d1);
+            departamentos.add(d2);
 
-            ps.guardar(p);
+            profesor.setDepartamentos(departamentos);
 
-        
+            ps.guardar(profesor);
 
             return 0;
         }

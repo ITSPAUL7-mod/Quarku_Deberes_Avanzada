@@ -9,6 +9,9 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.NamedQueries;
@@ -53,9 +56,13 @@ public class Profesor {
     private Double salario;
 
     @OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
-    private List<Materia> materias; 
+    private List<Materia> materias;
 
-    
+    @ManyToMany(cascade = CascadeType.ALL)
+    @JoinTable(name = "departamento_profesor", 
+    joinColumns = @JoinColumn(name = "depro_id_profesor"), 
+    inverseJoinColumns = @JoinColumn(name = "departamento_depa_id"))
+    private List<Departamento> departamentos;
     public Integer getId() {
         return id;
     }
@@ -124,6 +131,14 @@ public class Profesor {
 
     public void setMaterias(List<Materia> materias) {
         this.materias = materias;
+    }
+
+    public List<Departamento> getDepartamentos() {
+        return departamentos;
+    }
+
+    public void setDepartamentos(List<Departamento> departamentos) {
+        this.departamentos = departamentos;
     }
 
 }
