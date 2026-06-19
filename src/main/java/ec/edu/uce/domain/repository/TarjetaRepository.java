@@ -5,7 +5,6 @@ import ec.edu.uce.domain.model.TarjetaAcceso;
 
 public interface TarjetaRepository {
 
-
     public void Asignar_Tarjeta_Profesor(TarjetaAcceso acceso);
 
 }

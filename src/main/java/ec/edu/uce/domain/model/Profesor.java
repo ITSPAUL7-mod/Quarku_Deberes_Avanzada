@@ -1,13 +1,16 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
@@ -49,6 +52,10 @@ public class Profesor {
     @Column(name = "prof_salario")
     private Double salario;
 
+    @OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
+    private List<Materia> materias; 
+
+    
     public Integer getId() {
         return id;
     }
@@ -109,6 +116,14 @@ public class Profesor {
     public String toString() {
         return "Profesor [id=" + id + ", cedula=" + cedula + ", nombrecompleto=" + nombrecompleto + ", genero=" + genero
                 + ", titulo=" + titulo + ", fechaInicioLaboral=" + fechaInicioLaboral + ", salario=" + salario + "]";
+    }
+
+    public List<Materia> getMaterias() {
+        return materias;
+    }
+
+    public void setMaterias(List<Materia> materias) {
+        this.materias = materias;
     }
 
 }

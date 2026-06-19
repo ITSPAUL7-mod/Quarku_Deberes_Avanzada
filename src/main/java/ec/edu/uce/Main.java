@@ -1,12 +1,14 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.application.service.ProfesorService;
 import ec.edu.uce.application.service.TarjetaService;
 import ec.edu.uce.domain.model.Estudiante;
+import ec.edu.uce.domain.model.Materia;
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.model.TarjetaAcceso;
 import io.quarkus.runtime.Quarkus;
@@ -24,10 +26,8 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProfesorService profesorService;
+        private ProfesorService ps;
 
-        @Inject
-        private TarjetaService ts;
 
         @Override
         public int run(String... args) throws Exception {
@@ -35,19 +35,34 @@ public class Main {
             System.out.println("Conexion con la basee Postgres!!!");
 
             Profesor p = new Profesor();
-            p.setCedula("1727678991");
+            p.setCedula("1727675432");
             p.setGenero("M");
-            p.setNombrecompleto("Patricio Valladares");
+            p.setNombrecompleto("Jose Luis Perreira");
             p.setFechaInicioLaboral(LocalDate.of(2020, 12, 10));
+            p.setSalario(3500.0);
+            p.setTitulo("Ingeniero Fisico Cuantico");
 
-            TarjetaAcceso t = new TarjetaAcceso();
-            t.setCodigoHexadecimal("dhjfkgoiu124");
-            t.setFechaEmision(LocalDate.now());
-            t.setActiva(true);
+            Materia m = new Materia();
+            m.setNombre("Fisica");
+            m.setCreditos(3);
+            m.setProfesor(p);
 
-            t.setProfesor(p);
+            Materia m2 = new Materia();
+            m2.setNombre("Fisica II");
+            m2.setCreditos(3);
+            m2.setProfesor(p);
 
-            ts.añadirTarjeta(t);
+
+            List<Materia> materias = new ArrayList<>();
+
+            materias.add(m);
+            materias.add(m2);
+
+            p.setMaterias(materias);
+
+            ps.guardar(p);
+
+        
 
             return 0;
         }
