@@ -5,7 +5,8 @@
         import jakarta.persistence.CascadeType;
         import jakarta.persistence.Column;
         import jakarta.persistence.Entity;
-        import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
         import jakarta.persistence.GenerationType;
         import jakarta.persistence.Id;
         import jakarta.persistence.ManyToMany;
@@ -28,7 +29,7 @@
             @Column(name = "depa_facu")
             private String facultad;
 
-            @ManyToMany(mappedBy = "departamentos")
+            @ManyToMany(mappedBy = "departamentos", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
             private List<Profesor> profesores;
             
             public Integer getId() {
@@ -54,6 +55,10 @@
             }
             public void setProfesores(List<Profesor> profesores) {
                 this.profesores = profesores;
+            }
+            @Override
+            public String toString() {
+                return "Departamento [id=" + id + ", nombre=" + nombre + ", facultad=" + facultad + "]";
             }
 
             

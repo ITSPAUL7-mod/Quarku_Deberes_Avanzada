@@ -6,6 +6,7 @@ import java.util.List;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -58,7 +59,7 @@ public class Profesor {
     @OneToMany(mappedBy = "profesor", cascade = CascadeType.ALL)
     private List<Materia> materias;
 
-    @ManyToMany(cascade = CascadeType.ALL)
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinTable(name = "departamento_profesor", 
     joinColumns = @JoinColumn(name = "depro_id_profesor"), 
     inverseJoinColumns = @JoinColumn(name = "departamento_depa_id"))
