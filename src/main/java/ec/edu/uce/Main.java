@@ -19,37 +19,42 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private TransferenciaService ts;
+        TransferenciaService ts;
 
         @Inject
-        private CuentaService cs;
+        CuentaService cs;
 
         @Override
-        public int run(String... args) throws Exception {
+        public int run(String... args) {
 
             System.out.println("Conexión a la base de datos POSTGRES!");
 
+            Integer idOrigen = 2;
+            Integer idDestino = 1;
+
+            BigDecimal monto = new BigDecimal("500.00");
+
             System.out.println("Cuentas antes de transferencia");
-            var c1 = cs.buscarCuenta(1);
-            var c2 = cs.buscarCuenta(2);
-            System.out.println(c1);
-            System.out.println(c2);
 
-            Integer idOrigen = 1;
-            Integer idDestino = 2;
-            BigDecimal monto = new BigDecimal("100.00");
+            System.out.println(cs.buscarCuenta(idOrigen));
+            System.out.println(cs.buscarCuenta(idDestino));
 
-            ts.envio(idOrigen,
-                    idDestino,
-                    monto);
+            try {
 
-            System.out.println("Transferencia realizada");
-            System.out.println("Cuentas despues de la transferencia");
-            var c3 = cs.buscarCuenta(1);
-            var c4 = cs.buscarCuenta(2);
-            System.out.println(c3);
-            System.out.println(c4);
+                ts.envio(idOrigen, idDestino, monto);
 
+                System.out.println("Transferencia realizada correctamente");
+
+            } catch (RuntimeException e) {
+
+                System.out.println("Error saldo insuficiente: " + e.getMessage());
+
+            }
+
+            System.out.println("Cuentas después de transferencia");
+
+            System.out.println(cs.buscarCuenta(idOrigen));
+            System.out.println(cs.buscarCuenta(idDestino));
 
             return 0;
         }

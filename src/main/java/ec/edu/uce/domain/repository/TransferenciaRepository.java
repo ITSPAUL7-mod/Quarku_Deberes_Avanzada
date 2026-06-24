@@ -2,8 +2,9 @@ package ec.edu.uce.domain.repository;
 
 import java.math.BigDecimal;
 
+import ec.edu.uce.domain.model.Transferencia;
 
-public interface TransferenciaRepository{
+public interface TransferenciaRepository {
 
-    public void realizarTransferencia(Integer idCuentaOrigen, Integer idCuentaDestino, BigDecimal monto);
+    public void guardar(Transferencia transferencia);
 }

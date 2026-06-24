@@ -1,22 +1,22 @@
 package ec.edu.uce.domain.model;
 
 import java.math.BigDecimal;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.SequenceGenerator;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 
-@Table(name = "cuenta")
 @Entity
+@Table(name = "cuenta")
 public class Cuenta {
 
     @Id
-    @SequenceGenerator(name = "seq_cuenta_generador", sequenceName = "seq_cuenta", allocationSize = 1)
-    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_cuenta_generador")
+    @SequenceGenerator(
+            name = "seq_cuenta_generador",
+            sequenceName = "seq_cuenta",
+            allocationSize = 1)
+    @GeneratedValue(
+            strategy = GenerationType.SEQUENCE,
+            generator = "seq_cuenta_generador")
     @Column(name = "cuen_id")
     private Integer id;
 
@@ -25,7 +25,10 @@ public class Cuenta {
 
     @Column(name = "cuen_monto")
     private BigDecimal saldo;
-
+/* 
+    @ManyToMany(mappedBy = "cuentas")
+    private List<Transferencia> transferencias;
+*/
     public Integer getId() {
         return id;
     }
@@ -52,10 +55,8 @@ public class Cuenta {
 
     @Override
     public String toString() {
-        return "Cuenta [id=" + id + ", nombre=" + nombre + ", saldo=" + saldo + "]";
+        return "Cuenta [id=" + id +
+                ", nombre=" + nombre +
+                ", saldo=" + saldo + "]";
     }
-
-    
-
-
 }
