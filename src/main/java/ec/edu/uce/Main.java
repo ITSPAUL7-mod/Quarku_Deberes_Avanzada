@@ -2,11 +2,8 @@ package ec.edu.uce;
 
 import java.time.LocalDate;
 
-import ec.edu.uce.application.service.FacturaService;
-import ec.edu.uce.application.service.MailService;
-import ec.edu.uce.application.service.ReporteService;
-import ec.edu.uce.domain.model.Mail;
-import ec.edu.uce.domain.model.Reporte;
+import ec.edu.uce.application.service.MatriculaService;
+import ec.edu.uce.domain.model.Matricula;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,39 +19,20 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private FacturaService fs;
-
-        @Inject
-        private MailService ms;
-
-        @Inject
-        private ReporteService rs;
+        private MatriculaService ms;
 
         @Override
         public int run(String... args) throws Exception {
 
-            System.out.println("Conexión a la base de datos POSTGRES!");
+            String nombreHilo = Thread.currentThread().getName();
+            System.out.println("nombre del hilo MAIN:" + nombreHilo);
+            System.out.println("ID: " + Thread.currentThread().threadId());
 
-            Mail m1 = new Mail();
-            m1.setDestinatario("juan.perez@gmail.com");
-            m1.setAsunto("Envío de Reporte");
-            m1.setMensaje("Adjunto encontrará el reporte solicitado.");
-            m1.setFechaenvio(LocalDate.now());
+            Matricula m = new Matricula();
+            m.setMateria("FISICA ");
+            m.setFechaRegistro(LocalDate.now());
 
-            //ms.guardarMail(m1);
-
-            Mail m2 = ms.buscarMailPorId(1);
-            System.out.println(m2);
-
-            Reporte r1 = new Reporte();
-            r1.setTitulo("Reporte de Ventas");
-            r1.setDescripcion("Reporte correspondiente al mes de junio.");
-            r1.setFecha(LocalDate.now());
-            r1.setFormato("PDF");
-
-            //rs.guardarReporte(r1);
-            Reporte r2 = rs.buscarReporteporId(1);
-            System.out.println(r2);
+            ms.guardarMatricula(m);
 
             return 0;
         }
