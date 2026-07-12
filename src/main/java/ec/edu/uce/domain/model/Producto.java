@@ -1,14 +1,15 @@
 package ec.edu.uce.domain.model;
 
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "productos")
-public class Producto {
+public class Producto extends PanacheEntityBase {
 
     @Id
     @SequenceGenerator(name = "seq_producto_generador", sequenceName = "seq_producto", allocationSize = 1)
-    @GeneratedValue(generator = "seq_producto_generador", strategy = GenerationType.IDENTITY)
+    @GeneratedValue(generator = "seq_producto_generador", strategy = GenerationType.SEQUENCE)
     @Column(name = "prod_id")
     private Long id; 
 

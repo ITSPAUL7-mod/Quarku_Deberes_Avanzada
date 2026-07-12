@@ -1,7 +1,7 @@
 package ec.edu.uce.application.service;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Collection;
 
 import ec.edu.uce.domain.model.Auditoria;
 import jakarta.annotation.Priority;
@@ -33,46 +33,44 @@ public class AuditarInterceptor {
             String nombreMetodo = context.getMethod().getDeclaringClass().getSimpleName()
                     + "." + context.getMethod().getName();
 
-            System.out.println("Iniciando Auditoria...");
-            System.out.println("Método de la Auditoria: " + nombreMetodo);
-            System.out.println("Tiempo de ejecución: " + tiempo + " ms");
+            System.out.println("========== AUDITORÍA ==========");
+            System.out.println("Método: " + nombreMetodo);
 
-            Object[] params = context.getParameters();
+            Object[] parametros = context.getParameters();
 
-            if (params != null && params.length > 0) {
-                for (Object param : params) {
-                    
-                    if (param instanceof List<?>) {
-                        List<?> lista = (List<?>) param;
-                        System.out.println("Detectada lista de " + lista.size() + " elementos. Desglosando auditoría...");
-                        
-                        for (Object elemento : lista) {
-                            String argIndividual = elemento != null ? elemento.toString() : "null";
-                            System.out.println("Guardando registro individual para: " + argIndividual);
-                            
-                            guardarRegistroAuditoria(nombreMetodo, argIndividual, tiempo);
-                        }
-                    } else {
-                        // Comportamiento normal si el parámetro NO es una lista
-                        String argNormal = param != null ? param.toString() : "null";
-                        guardarRegistroAuditoria(nombreMetodo, argNormal, tiempo);
+            for (Object parametro : parametros) {
+
+                if (parametro instanceof Collection<?>) {
+
+                    for (Object elemento : (Collection<?>) parametro) {
+
+                        System.out.println("Argumento: " + elemento);
+
+                        Auditoria auditoria = new Auditoria();
+                        auditoria.setNombreMetodo(nombreMetodo);
+                        auditoria.setArgumentos(elemento.toString());
+                        auditoria.setFechaHoraEjecucion(LocalDateTime.now());
+                        auditoria.setTiempoEjecucionMs(tiempo);
+
+                        auditoriaService.guardar(auditoria);
                     }
+
+                } else {
+
+                    System.out.println("Argumento: " + parametro);
+
+                    Auditoria auditoria = new Auditoria();
+                    auditoria.setNombreMetodo(nombreMetodo);
+                    auditoria.setArgumentos(parametro != null ? parametro.toString() : "null");
+                    auditoria.setFechaHoraEjecucion(LocalDateTime.now());
+                    auditoria.setTiempoEjecucionMs(tiempo);
+
+                    auditoriaService.guardar(auditoria);
                 }
-            } else {
-                guardarRegistroAuditoria(nombreMetodo, "Sin argumentos", tiempo);
             }
 
-            System.out.println("Finalizando Auditoria...");
+            System.out.println("Tiempo de ejecución: " + tiempo + " s");
+            System.out.println("================================");
         }
-    }
-
-    private void guardarRegistroAuditoria(String nombreMetodo, String argumentos, long tiempo) {
-        Auditoria auditoria = new Auditoria();
-        auditoria.setNombreMetodo(nombreMetodo);
-        auditoria.setArgumentos(argumentos);
-        auditoria.setFechaHoraEjecucion(LocalDateTime.now());
-        auditoria.setTiempoEjecucionMs(tiempo);
-
-        auditoriaService.guardar(auditoria);
     }
 }

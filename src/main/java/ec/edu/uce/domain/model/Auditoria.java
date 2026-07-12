@@ -4,9 +4,11 @@ package ec.edu.uce.domain.model;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
+import io.quarkus.hibernate.orm.panache.PanacheEntityBase;
+
 @Entity
 @Table(name = "auditoria")
-public class Auditoria {
+public class Auditoria  extends PanacheEntityBase{
 
     @Id
     @SequenceGenerator(name = "seq_auditoria_generador", sequenceName = "seq_auditoria",allocationSize = 1)

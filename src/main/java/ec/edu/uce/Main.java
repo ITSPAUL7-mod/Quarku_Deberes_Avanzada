@@ -28,23 +28,32 @@ public class Main {
         @Override
         public int run(String... args) throws Exception {
 
-           
             System.out.println("Generando 500 productos...");
             List<Producto> listaProductos = new ArrayList<>();
-            
-            for (int i = 1; i <= 500; i++) {
+
+            for (int i = 1; i <= 500000; i++) {
                 Producto p = new Producto();
                 p.setNombre("Producto Modelo " + i);
-                p.setPrecio(10.0 + (i * 0.5)); 
+                p.setPrecio(10.0 + (i * 0.5));
                 p.setStock(i * 2);
                 p.setCategoria("Categoría General");
-                
+
                 listaProductos.add(p);
             }
 
-            System.out.println("Enviando 500 productos al servicio...");
-            this.productoService.guardarListaDeProductos(listaProductos);
-            System.out.println("¡Inserción de 500 productos finalizada con éxito!");
+            // this.productoService.guardarListadeProductosParalela(listaProductos);
+            // System.out.println("Inserccion de 500000 productos por PARALELSTREAM");
+            long inicio = System.currentTimeMillis();
+
+            System.out.println("Antes de guardar");
+
+            productoService.guardarListadeProductosParalela(listaProductos);
+
+            System.out.println("Después de guardar");
+
+            long fin = System.currentTimeMillis();
+
+            System.out.println("Tiempo: " + (fin - inicio) + " ms");
 
             return 0;
         }
