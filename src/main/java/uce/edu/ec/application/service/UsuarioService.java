@@ -23,14 +23,14 @@ public class UsuarioService {
     }
 
     public List<Usuario> buscarTodos(){
-        return (List<Usuario>) this.uri.findAll();
+        return this.uri.findAll().list();
     }
 
-    public void actualizarReporte(Usuario usuario, Integer id) {
+    public void actualizarUsuario(Usuario usuario, Integer id) {
 
         // this.ri.getEntityManager().merge(reporte);
 
-        Usuario base = this.buscaReporteId(id);
+        Usuario base = this.buscarUsuarioId(id);
         base.setNombre(usuario.getNombre());
         base.setApellido(usuario.getApellido());
         base.setFecha_nacimiento(usuario.getFecha_nacimiento());
@@ -39,18 +39,18 @@ public class UsuarioService {
 
     }
 
-    public void actualizarReporte2(Usuario usuario) {
+    public void actualizarUsuario2(Usuario usuario) {
 
-        Usuario base = this.buscaReporteId(usuario.getId());
+        Usuario base = this.buscarUsuarioId(usuario.getId());
 
     }
 
-    public Usuario buscaReporteId(Integer id) {
+    public Usuario buscarUsuarioId(Integer id) {
 
         return Usuario.findById(id);
     }
 
-    public void eliminarReporteId(Integer id) {
+    public void eliminarUsuarioId(Integer id) {
 
         this.uri.deleteById(id);
     }
